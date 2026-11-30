@@ -1,14 +1,39 @@
 (() => {
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const scriptUrl = document.currentScript.src;
+  const slideshowToggle = document.querySelector(".slideshow-toggle");
+  const slideshowTimerUpdates = [];
+  let manuallyPaused = false;
+
+  const updateSlideshowButton = () => {
+    if (!slideshowToggle) return;
+
+    slideshowToggle.disabled = prefersReducedMotion.matches;
+    slideshowToggle.textContent = prefersReducedMotion.matches
+      ? "Slideshows paused (reduced motion)"
+      : manuallyPaused
+        ? "Resume all slideshows"
+        : "Pause all slideshows";
+  };
+
+  if (slideshowToggle) {
+    slideshowToggle.addEventListener("click", () => {
+      manuallyPaused = !manuallyPaused;
+      slideshowTimerUpdates.forEach((updateTimer) => updateTimer());
+      updateSlideshowButton();
+    });
+  }
+
+  prefersReducedMotion.addEventListener("change", () => {
+    slideshowTimerUpdates.forEach((updateTimer) => updateTimer());
+    updateSlideshowButton();
+  });
 
   function startSlideshow(image, slides, interval) {
     if (!image) return;
 
     let currentSlide = 0;
     let timer = null;
-    let manuallyPaused = false;
-    const toggleButton = image.parentElement.querySelector(".slideshow-toggle");
 
     const showNextSlide = () => {
       currentSlide = (currentSlide + 1) % slides.length;
@@ -25,29 +50,13 @@
         window.clearInterval(timer);
         timer = null;
       }
-
-      if (toggleButton) {
-        toggleButton.disabled = prefersReducedMotion.matches;
-        toggleButton.textContent = prefersReducedMotion.matches
-          ? "Slideshow paused (reduced motion)"
-          : manuallyPaused
-            ? "Resume slideshow"
-            : "Pause slideshow";
-      }
     };
 
-    if (toggleButton) {
-      toggleButton.addEventListener("click", () => {
-        manuallyPaused = !manuallyPaused;
-        updateTimer();
-      });
-    }
-
+    slideshowTimerUpdates.push(updateTimer);
     updateTimer();
-    prefersReducedMotion.addEventListener("change", () => {
-      updateTimer();
-    });
   }
+
+  updateSlideshowButton();
 
   startSlideshow(
     document.getElementById("about-slideshow"),
