@@ -7,6 +7,8 @@
 
     let currentSlide = 0;
     let timer = null;
+    let manuallyPaused = false;
+    const toggleButton = image.parentElement.querySelector(".slideshow-toggle");
 
     const showNextSlide = () => {
       currentSlide = (currentSlide + 1) % slides.length;
@@ -14,18 +16,36 @@
       image.alt = slides[currentSlide].alt;
     };
 
-    const updateTimer = (reducedMotion) => {
-      if (reducedMotion && timer !== null) {
+    const updateTimer = () => {
+      const shouldRun = !prefersReducedMotion.matches && !manuallyPaused;
+
+      if (shouldRun && timer === null) {
+        timer = window.setInterval(showNextSlide, interval);
+      } else if (!shouldRun && timer !== null) {
         window.clearInterval(timer);
         timer = null;
-      } else if (!reducedMotion && timer === null) {
-        timer = window.setInterval(showNextSlide, interval);
+      }
+
+      if (toggleButton) {
+        toggleButton.disabled = prefersReducedMotion.matches;
+        toggleButton.textContent = prefersReducedMotion.matches
+          ? "Slideshow paused (reduced motion)"
+          : manuallyPaused
+            ? "Resume slideshow"
+            : "Pause slideshow";
       }
     };
 
-    updateTimer(prefersReducedMotion.matches);
-    prefersReducedMotion.addEventListener("change", (event) => {
-      updateTimer(event.matches);
+    if (toggleButton) {
+      toggleButton.addEventListener("click", () => {
+        manuallyPaused = !manuallyPaused;
+        updateTimer();
+      });
+    }
+
+    updateTimer();
+    prefersReducedMotion.addEventListener("change", () => {
+      updateTimer();
     });
   }
 

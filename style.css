@@ -227,7 +227,6 @@ main {
   -webkit-background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
-  animation: rainbow-shift 12s ease infinite;
 }
 
 /* Shared animation */
@@ -455,7 +454,6 @@ body.home-page .card::before {
     #777
   );
   background-size: 300% 100%;
-  animation: rainbow-shift 12s ease infinite;
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -578,7 +576,6 @@ body.commissions-page .commission-details h3 {
   -webkit-background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
-  animation: rainbow-shift 12s ease infinite;
 }
 
 
@@ -692,7 +689,6 @@ body.contact-page .contact-heading-box h2 {
   -webkit-background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
-  animation: rainbow-shift 12s ease infinite;
 }
 
 body.contact-page .contact-heading-box .contact-question {
@@ -829,7 +825,6 @@ body.pet-photography-page .photo-intro-heading h2 {
   -webkit-background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
-  animation: rainbow-shift 12s ease infinite;
 }
 
 body.pet-photography-page .intro {
