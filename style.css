@@ -170,6 +170,11 @@ summary:focus-visible {
   outline-offset: 3px;
 }
 
+main:focus {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 4px;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
