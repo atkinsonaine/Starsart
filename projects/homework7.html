@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Homework 7: Learning the DOM | Starsart</title>
+    <link rel="stylesheet" href="../style.css?v=5" />
+  </head>
+  <body class="homework7-page">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header>
+      <nav aria-label="Main navigation">
+        <div><strong>Starsart</strong></div>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li class="services-dropdown">
+            <details>
+              <summary>Services</summary>
+              <ul>
+                <li><a href="../index.html#services">All Services</a></li>
+                <li><a href="art-pieces.html">Art Pieces</a></li>
+                <li><a href="commissions.html">Commissions</a></li>
+                <li><a href="pet-photography.html">Pet Photography</a></li>
+              </ul>
+            </details>
+          </li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <section class="intro intro-text" aria-labelledby="homework7-title">
+        <h1 id="homework7-title">Homework 7: Learning the DOM</h1>
+        <p>How JavaScript finds and updates parts of a webpage.</p>
+      </section>
+
+      <div class="homework7-content">
+        <section class="homework7-card" aria-labelledby="dom-title">
+          <h2 id="dom-title">What Is the DOM?</h2>
+          <p>
+            DOM stands for Document Object Model. A browser represents the HTML page as
+            objects arranged in a tree. JavaScript can select those objects, read their
+            content, and update them while the page is open.
+          </p>
+          <p>
+            An element's <code>id</code> gives JavaScript a direct way to find it with
+            <code>document.getElementById()</code>.
+          </p>
+        </section>
+
+        <section class="homework7-card" aria-labelledby="pet-corner-title">
+          <h2 id="pet-corner-title">Using the DOM in My Pet Corner</h2>
+          <p>
+            The Interactive Pet Corner uses DOM methods to make the Pet Photography page
+            respond to visitors. Clicking the pet-fact button updates a paragraph's
+            <code>textContent</code>. Typing a favorite animal updates a preview and
+            changes its CSS class. Submitting the form creates a new list item and a
+            remove button, then adds them to the favorites list.
+          </p>
+          <p>
+            These features connect JavaScript events to specific HTML elements, so the
+            page can change without needing to reload.
+          </p>
+          <a class="button" href="pet-photography.html#interactive-pet-corner">Try the Interactive Pet Corner</a>
+        </section>
+
+        <section class="homework7-card" aria-labelledby="dom-example-title">
+          <h2 id="dom-example-title">A Small DOM Example</h2>
+          <p>This code finds the pet-fact text and replaces it:</p>
+          <pre><code>const petFact = document.getElementById("pet-fact");
+petFact.textContent = "Philly enjoys playing fetch.";</code></pre>
+          <p>
+            The real pet-fact button listens for a click event and chooses the next fact.
+            The page also uses <code>createElement()</code> and <code>appendChild()</code>
+            to build the favorite-animal list.
+          </p>
+        </section>
+      </div>
+
+      <footer class="homework7-footer">
+        <p>Made by Aine for Homework 7.</p>
+        <a href="projects.html">Back to my projects</a>
+      </footer>
+    </main>
+  </body>
+</html>

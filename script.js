@@ -132,4 +132,79 @@
   petSlideshows.forEach(({ id, slides }) => {
     startSlideshow(document.getElementById(id), slides, 5000);
   });
+
+  const petFactButton = document.getElementById("pet-fact-button");
+  const petFact = document.getElementById("pet-fact");
+  const petFacts = [
+    "Kilo loves wearing bandanas.",
+    "Nita knows how to give a high five.",
+    "Philly enjoys playing fetch.",
+    "Papi likes exploring outside.",
+  ];
+  let currentPetFact = 0;
+
+  if (petFactButton && petFact) {
+    petFactButton.addEventListener("click", () => {
+      currentPetFact = (currentPetFact + 1) % petFacts.length;
+      petFact.textContent = petFacts[currentPetFact];
+    });
+  }
+
+  const favoriteAnimalForm = document.getElementById("favorite-animal-form");
+  const favoriteAnimalInput = document.getElementById("favorite-animal-input");
+  const favoriteAnimalPreview = document.getElementById("favorite-animal-preview");
+  const favoriteAnimalList = document.getElementById("favorite-animal-list");
+  const favoritesEmptyMessage = document.getElementById("favorites-empty");
+
+  if (
+    favoriteAnimalForm &&
+    favoriteAnimalInput &&
+    favoriteAnimalPreview &&
+    favoriteAnimalList &&
+    favoritesEmptyMessage
+  ) {
+    favoriteAnimalInput.addEventListener("input", () => {
+      const favoriteAnimal = favoriteAnimalInput.value.trim();
+      const hasFavoriteAnimal = favoriteAnimal.length > 0;
+
+      favoriteAnimalPreview.classList.toggle("has-favorite", hasFavoriteAnimal);
+      favoriteAnimalPreview.textContent = hasFavoriteAnimal
+        ? `Your favorite animal is ${favoriteAnimal}.`
+        : "Your favorite animal will appear here.";
+      favoriteAnimalInput.setCustomValidity("");
+    });
+
+    favoriteAnimalForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const favoriteAnimal = favoriteAnimalInput.value.trim();
+
+      if (!favoriteAnimal) {
+        favoriteAnimalInput.setCustomValidity("Enter a favorite animal.");
+        favoriteAnimalInput.reportValidity();
+        return;
+      }
+
+      const listItem = document.createElement("li");
+      const animalName = document.createElement("span");
+      const removeButton = document.createElement("button");
+
+      animalName.textContent = favoriteAnimal;
+      removeButton.className = "favorite-remove";
+      removeButton.type = "button";
+      removeButton.textContent = "Remove";
+      removeButton.setAttribute("aria-label", `Remove ${favoriteAnimal}`);
+      removeButton.addEventListener("click", () => {
+        listItem.remove();
+        favoritesEmptyMessage.hidden = favoriteAnimalList.children.length > 0;
+      });
+
+      listItem.appendChild(animalName);
+      listItem.appendChild(removeButton);
+      favoriteAnimalList.appendChild(listItem);
+      favoritesEmptyMessage.hidden = true;
+      favoriteAnimalInput.value = "";
+      favoriteAnimalInput.dispatchEvent(new Event("input", { bubbles: true }));
+      favoriteAnimalInput.focus();
+    });
+  }
 })();

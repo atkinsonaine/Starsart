@@ -617,7 +617,8 @@ body.homework5-page .homework5-card a {
 
 body.homework5-page .homework5-footer,
 body.homework4-page .homework4-footer,
-body.homework6-page .homework6-footer {
+body.homework6-page .homework6-footer,
+body.homework7-page .homework7-footer {
   margin-top: 2rem;
   padding: 1.5rem;
   border: 3px solid white;
@@ -629,7 +630,8 @@ body.homework6-page .homework6-footer {
 
 body.homework5-page .homework5-footer a,
 body.homework4-page .homework4-footer a,
-body.homework6-page .homework6-footer a {
+body.homework6-page .homework6-footer a,
+body.homework7-page .homework7-footer a {
   color: white;
 }
 
@@ -686,6 +688,53 @@ body.homework6-page .homework6-card code {
 
 @media (max-width: 480px) {
   body.homework6-page .homework6-card {
+    padding: 1rem;
+  }
+}
+
+/* ===== Homework 7 page styles: projects/homework7.html ===== */
+body.homework7-page .homework7-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+body.homework7-page .homework7-card {
+  min-width: 0;
+  margin: 0;
+  padding: 1.5rem;
+  border: 3px solid white;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.96);
+  color: #111;
+}
+
+body.homework7-page .homework7-card h2,
+body.homework7-page .homework7-card p,
+body.homework7-page .homework7-card li {
+  color: #111;
+}
+
+body.homework7-page .homework7-card pre {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 1rem;
+  border-radius: 8px;
+  background: #141518;
+  color: white;
+}
+
+body.homework7-page .homework7-card code {
+  font-family: Consolas, "Courier New", monospace;
+}
+
+body.homework7-page .homework7-card a {
+  color: #3730a3;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  body.homework7-page .homework7-card {
     padding: 1rem;
   }
 }
@@ -1322,6 +1371,88 @@ body.pet-photography-page .photo-caption p {
   margin: 0.25rem 0;
 }
 
+body.pet-photography-page .interactive-pet-corner {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  border: 3px solid white;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.96);
+  color: #111;
+  text-align: left;
+}
+
+body.pet-photography-page .interactive-pet-corner h2,
+body.pet-photography-page .interactive-pet-corner h3,
+body.pet-photography-page .interactive-pet-corner h4,
+body.pet-photography-page .interactive-pet-corner p,
+body.pet-photography-page .interactive-pet-corner li {
+  color: #111;
+}
+
+body.pet-photography-page .pet-fact-control,
+body.pet-photography-page .favorite-animal-control {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 2px solid #6b21a8;
+  border-radius: 10px;
+  background: #f5eafa;
+}
+
+body.pet-photography-page .interactive-pet-corner form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+body.pet-photography-page .interactive-pet-corner input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 2px solid #555;
+  border-radius: 6px;
+  background: white;
+  color: #111;
+  font: inherit;
+}
+
+body.pet-photography-page .favorite-preview {
+  margin: 0;
+  padding: 0.75rem;
+  border: 2px solid #777;
+  border-radius: 6px;
+  background: white;
+}
+
+body.pet-photography-page .favorite-preview.has-favorite {
+  border-color: #166534;
+  background: #dcfce7;
+  color: #14532d;
+  font-weight: bold;
+}
+
+body.pet-photography-page #favorite-animal-list {
+  display: grid;
+  gap: 0.5rem;
+  padding-left: 1.5rem;
+}
+
+body.pet-photography-page #favorite-animal-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+body.pet-photography-page .favorite-remove {
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid #6b21a8;
+  border-radius: 6px;
+  background: white;
+  color: #111;
+  font: inherit;
+  cursor: pointer;
+}
+
 @media (max-width: 768px) {
   body.pet-photography-page .photo-gallery {
     padding: 1rem;
@@ -1330,6 +1461,15 @@ body.pet-photography-page .photo-caption p {
 
 @media (max-width: 480px) {
   body.pet-photography-page .photo-gallery-section {
+    padding: 0.75rem;
+  }
+
+  body.pet-photography-page .interactive-pet-corner {
+    padding: 0.75rem;
+  }
+
+  body.pet-photography-page .pet-fact-control,
+  body.pet-photography-page .favorite-animal-control {
     padding: 0.75rem;
   }
 

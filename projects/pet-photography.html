@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Pet Photography | Starsart</title>
-    <link rel="stylesheet" href="../style.css?v=4" />
+    <link rel="stylesheet" href="../style.css?v=5" />
   </head>
   <body class="pet-photography-page">
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -121,7 +121,30 @@
         </div>
       </div>
       </section>
+
+      <section id="interactive-pet-corner" class="interactive-pet-corner" aria-labelledby="interactive-pet-title">
+        <h2 id="interactive-pet-title">Interactive Pet Corner</h2>
+        <div class="pet-fact-control">
+          <h3>A fun pet fact</h3>
+          <p id="pet-fact" aria-live="polite">Kilo loves wearing bandanas.</p>
+          <button class="button" id="pet-fact-button" type="button">Show another pet fact</button>
+        </div>
+
+        <div class="favorite-animal-control">
+          <h3>Add a favorite animal</h3>
+          <form id="favorite-animal-form">
+            <label for="favorite-animal-input">What is your favorite animal?</label>
+            <input id="favorite-animal-input" name="favorite-animal" type="text" maxlength="60" required>
+            <p class="favorite-preview" id="favorite-animal-preview">Your favorite animal will appear here.</p>
+            <button class="button" type="submit">Add to my favorites</button>
+          </form>
+
+          <h4>My favorite animals</h4>
+          <p id="favorites-empty">No favorite animals added yet.</p>
+          <ul id="favorite-animal-list" aria-live="polite" aria-relevant="additions removals"></ul>
+        </div>
+      </section>
     </main>
-    <script src="../script.js"></script>
+    <script src="../script.js?v=2"></script>
   </body>
 </html>
