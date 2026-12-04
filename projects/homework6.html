@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Homework 6: JavaScript Fundamentals | Starsart</title>
+    <link rel="stylesheet" href="../style.css?v=3" />
+  </head>
+  <body class="homework6-page">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header>
+      <nav aria-label="Main navigation">
+        <div><strong>Starsart</strong></div>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li class="services-dropdown">
+            <details>
+              <summary>Services</summary>
+              <ul>
+                <li><a href="../index.html#services">All Services</a></li>
+                <li><a href="art-pieces.html">Art Pieces</a></li>
+                <li><a href="commissions.html">Commissions</a></li>
+                <li><a href="pet-photography.html">Pet Photography</a></li>
+              </ul>
+            </details>
+          </li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <section class="intro intro-text" aria-labelledby="homework6-title">
+        <h1 id="homework6-title">Homework 6: JavaScript Fundamentals</h1>
+        <p>How I use JavaScript to make Starsart's photos interactive.</p>
+      </section>
+
+      <div class="homework6-content">
+        <section class="homework6-card" aria-labelledby="what-i-learned-title">
+          <h2 id="what-i-learned-title">What I Learned</h2>
+          <p>
+            JavaScript adds behavior to a website. HTML provides the page structure,
+            CSS controls its appearance, and JavaScript can respond to events and update
+            page content while someone is using the site.
+          </p>
+          <ul>
+            <li><strong>Variables</strong> store values that the program needs, such as the current photo number.</li>
+            <li><strong>Arrays and objects</strong> organize each slideshow's image paths and descriptive alt text.</li>
+            <li><strong>Functions</strong> group reusable actions, such as showing the next photo or updating a timer.</li>
+            <li><strong>DOM selection</strong> lets JavaScript find page elements, including slideshow images and buttons.</li>
+            <li><strong>Events and timers</strong> let the page respond to a button click or change photos after a set interval.</li>
+          </ul>
+        </section>
+
+        <section class="homework6-card" aria-labelledby="applying-title">
+          <h2 id="applying-title">Applying JavaScript to Starsart</h2>
+          <p>
+            Starsart uses JavaScript to run the artist photo slideshow on the home page and
+            the pet photo slideshows on the Pet Photography page. The script stores slide
+            information in arrays of objects, including both the image path and its
+            alternative text. A reusable function changes the image and its alt text
+            together, so the description always matches the photo being shown.
+          </p>
+          <p>
+            The slideshow button listens for clicks and switches between pausing and
+            resuming the slideshows. JavaScript also checks the visitor's reduced-motion
+            preference and pauses automatic movement when reduced motion is enabled.
+            The artist slideshow changes every three seconds, and the pet slideshows
+            change every five seconds.
+          </p>
+        </section>
+
+        <section class="homework6-card" aria-labelledby="example-title">
+          <h2 id="example-title">A Small Example from the Slideshow</h2>
+          <p>
+            This is the core action used to advance a slideshow in
+            <a href="../script.js">Starsart's JavaScript file</a>:
+          </p>
+          <pre><code>const showNextSlide = () =&gt; {
+  currentSlide = (currentSlide + 1) % slides.length;
+  image.src = new URL(slides[currentSlide].src, scriptUrl).href;
+  image.alt = slides[currentSlide].alt;
+};</code></pre>
+          <p>
+            The remainder operator (%) brings the index back to the first slide after the
+            last one. This lets the slideshow repeat continuously. Updating the image's
+            alt text at the same time also keeps the page more accessible.
+          </p>
+        </section>
+
+        <section class="homework6-card" aria-labelledby="reflection-title">
+          <h2 id="reflection-title">What I Practiced</h2>
+          <p>
+            Adding these features helped me practice connecting JavaScript to existing
+            HTML, organizing related data, and reusing a function for several slideshows.
+            I also learned that interactive features should account for accessibility,
+            such as providing useful image descriptions and respecting reduced-motion
+            settings.
+          </p>
+        </section>
+      </div>
+
+      <footer class="homework6-footer">
+        <p>Made by Aine for Homework 6.</p>
+        <a href="projects.html">Back to my projects</a>
+      </footer>
+    </main>
+  </body>
+</html>

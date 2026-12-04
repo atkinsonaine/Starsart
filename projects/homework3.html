@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Homework 3: What I Learned About Styling and Formatting</title>
+    <link rel="stylesheet" href="../style.css?v=3" />
+  </head>
+  <body class="homework3-page">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header>
+      <nav aria-label="Main navigation">
+        <div><strong>Starsart</strong></div>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li class="services-dropdown">
+            <details>
+              <summary>Services</summary>
+              <ul>
+                <li><a href="../index.html#services">All Services</a></li>
+                <li><a href="art-pieces.html">Art Pieces</a></li>
+                <li><a href="commissions.html">Commissions</a></li>
+                <li><a href="pet-photography.html">Pet Photography</a></li>
+              </ul>
+            </details>
+          </li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <section class="intro intro-text">
+        <h1 class="homework-header">What We Learned This Week in Class</h1>
+        <p>
+          This week in class, we focused on styling and formatting our webpages.
+          We learned how to use CSS Flexbox to enhance the appearance of HTML content
+          and structure code for better readability and maintainability, like a bookshelf.
+          During Week 3, Mr. Reena taught us how to organize a website using Flexbox and Grid.
+          I also learned how to make a website adjust to different screen sizes, like phones,
+          tablets, and computers, using <code>@media</code> queries. This helped me understand
+          how to make websites look better and work across devices. I am still learning and
+          building my confidence in coding.
+        </p>
+      </section>
+
+      <div class="homework3-content">
+        <section aria-labelledby="class-example-title">
+          <h2 id="class-example-title" class="example-header">What We Learned This Week: Example</h2>
+          <p>
+            Media queries let a page change its layout at different screen widths.
+            For example, a photo grid can show four columns on a large screen,
+            two on a tablet, and one on a phone.
+          </p>
+          <pre><code>@media (max-width: 768px) {
+  .photo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .photo-grid {
+    grid-template-columns: 1fr;
+  }
+}</code></pre>
+        </section>
+
+        <section aria-labelledby="flexbox-title">
+          <h2 id="flexbox-title" class="example-header">Flexbox Example</h2>
+          <p>
+            Flexbox arranges items in a row or column. These two cards sit next to each
+            other when there is room and wrap onto another line on smaller screens.
+          </p>
+          <div class="flexbox-example">
+            <article class="flexbox-card">
+              <h3>Flexbox</h3>
+              <p>A Flexbox container can use:</p>
+              <ul>
+                <li><code>display: flex;</code></li>
+                <li><code>gap: 16px;</code></li>
+                <li><code>flex-direction: row;</code></li>
+              </ul>
+            </article>
+            <article class="flexbox-card">
+              <h3>Uses of Flexbox for responsive layouts</h3>
+              <ul>
+                <li>Aligning navigation links horizontally or vertically.</li>
+                <li>Aligning items and distributing space evenly, like on a bookshelf.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section aria-labelledby="grid-title">
+          <h2 id="grid-title" class="example-header">CSS Grid Example</h2>
+          <p>
+            CSS Grid organizes items into rows and columns. This grid uses
+            <span class="highlight">display: grid</span> and adapts to smaller screens.
+          </p>
+          <div class="grid-example">
+            <article class="grid-card">
+              <img src="../images/pet-photos/kilo-grey-black-bandana.jpg" alt="Kilo wearing a dark bandana" />
+            </article>
+            <article class="grid-card">
+              <img src="../images/pet-photos/nita-layingdown.jpg" alt="Nita relaxing outdoors" />
+            </article>
+            <article class="grid-card">
+              <img src="../images/pet-photos/philly.jpg" alt="Philly sitting outdoors" />
+            </article>
+            <article class="grid-card">
+              <img src="../images/artist-photos/aine.jpg" alt="Aine standing outdoors" />
+            </article>
+          </div>
+        </section>
+
+        <section aria-labelledby="responsive-title">
+          <h2 id="responsive-title" class="example-header">Why Responsive Design Matters</h2>
+          <p class="responsive-note">
+            A layout fixed at 1500 pixels wide will overflow on a phone and may require
+            sideways scrolling. Using Flexbox, Grid, and CSS <span class="highlight">@media</span>
+            queries helps keep a website clear, usable, and accessible across different devices.
+          </p>
+        </section>
+
+        <section aria-labelledby="applying-what-i-learned-title">
+          <h2 id="applying-what-i-learned-title" class="example-header">Applying What I Learned</h2>
+          <p>
+            This page uses responsive CSS Grid and Flexbox layouts, so try resizing the
+            browser window to see the examples adjust.
+          </p>
+        </section>
+      </div>
+
+      <footer>
+        <p>Made by Aine for Homework 3.</p>
+        <p><a href="projects.html">Back to my projects</a></p>
+      </footer>
+    </main>
+  </body>
+</html>

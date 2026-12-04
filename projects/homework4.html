@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Homework 4: Accessibility and WAVE Audit | Starsart</title>
+    <link rel="stylesheet" href="../style.css?v=3" />
+  </head>
+  <body class="homework4-page">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header>
+      <nav aria-label="Main navigation">
+        <div><strong>Starsart</strong></div>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li class="services-dropdown">
+            <details>
+              <summary>Services</summary>
+              <ul>
+                <li><a href="../index.html#services">All Services</a></li>
+                <li><a href="art-pieces.html">Art Pieces</a></li>
+                <li><a href="commissions.html">Commissions</a></li>
+                <li><a href="pet-photography.html">Pet Photography</a></li>
+              </ul>
+            </details>
+          </li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <section class="intro intro-text" aria-labelledby="homework4-title">
+        <h1 id="homework4-title">Homework 4: Accessibility and WAVE</h1>
+        <p>Small improvements can make a website easier for more people to use.</p>
+      </section>
+
+      <div class="homework4-content">
+        <section class="homework4-card" aria-labelledby="accessibility-title">
+          <h2 id="accessibility-title">What Accessibility Means</h2>
+          <p>
+            Web accessibility means making pages and features usable by people with
+            different abilities, devices, and ways of navigating. In this project, I
+            learned to check that important information is available to keyboard and
+            screen-reader users as well as people browsing visually.
+          </p>
+        </section>
+
+        <section class="homework4-card" aria-labelledby="wave-title">
+          <h2 id="wave-title">Using WAVE to Review a Page</h2>
+          <p>
+            WAVE is an accessibility evaluation tool that marks potential issues and
+            helpful page structure. Its report is a starting point: I need to review
+            each alert in context, make suitable code changes, and check the page again.
+          </p>
+          <p>
+            <a href="https://wave.webaim.org/">Visit the WAVE accessibility evaluation tool</a>
+          </p>
+          <ol>
+            <li>Open a page in WAVE and review its errors, alerts, and contrast indicators.</li>
+            <li>Fix issues in the page markup or stylesheet, then run the evaluation again.</li>
+            <li>Also test with a keyboard and at narrow and wide screen sizes; an automated report does not check everything.</li>
+          </ol>
+        </section>
+
+        <section class="homework4-card" aria-labelledby="site-fixes-title">
+          <h2 id="site-fixes-title">Accessibility Improvements on Starsart</h2>
+          <ul>
+            <li>Added skip links so keyboard users can jump directly to the main content.</li>
+            <li>Used labeled navigation and page sections to make the page structure easier to understand.</li>
+            <li>Added descriptive alternative text to photos, including slideshow photos.</li>
+            <li>Connected contact-form labels to their fields and made controls keyboard-focusable.</li>
+            <li>Added visible keyboard-focus styles and support for reduced-motion preferences.</li>
+            <li>Adjusted page layouts for small screens so content can be read without sideways scrolling.</li>
+          </ul>
+        </section>
+
+        <section class="homework4-card" aria-labelledby="reflection4-title">
+          <h2 id="reflection4-title">What I Learned</h2>
+          <p>
+            WAVE helps me notice accessibility concerns, but it cannot decide whether a
+            page is easy for everyone to use. I should fix reported problems, test the
+            result again, and also try navigating the page with a keyboard and resizing
+            the browser.
+          </p>
+        </section>
+      </div>
+
+      <footer class="homework4-footer">
+        <p>Made by Aine for Homework 4.</p>
+        <a href="projects.html">Back to my projects</a>
+      </footer>
+    </main>
+  </body>
+</html>

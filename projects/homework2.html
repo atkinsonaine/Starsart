@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Homework 2: What I Learned Week 2 with CSS Styling</title>
+    <link rel="stylesheet" href="../style.css?v=3" />
+  </head>
+  <body class="homework2-page">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header>
+      <nav aria-label="Main navigation">
+        <div><strong>Starsart</strong></div>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li class="services-dropdown">
+            <details>
+              <summary>Services</summary>
+              <ul>
+                <li><a href="../index.html#services">All Services</a></li>
+                <li><a href="art-pieces.html">Art Pieces</a></li>
+                <li><a href="commissions.html">Commissions</a></li>
+                <li><a href="pet-photography.html">Pet Photography</a></li>
+              </ul>
+            </details>
+          </li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1" class="homework-page">
+      <section class="homework-hero">
+        <h1 class="eyebrow">Homework 2</h1>
+        <h2 id="page-title"><span class="heading">Learning What CSS Styling Is</span></h2>
+        <p class="hero-copy">
+          <span class="intro-paragraph">
+            This week in class I learned how to add color and pop to my webpage to make it more unique.
+            I also learned in lecture 5 how to connect CSS to my HTML to change the appearance of my website.
+            There is a main difference between HTML and CSS. HTML creates the content, while CSS changes the style
+            of the page, including colors, fonts, background colors, and styles. Using both pages helps build an
+            interactive and colorful page while keeping the pages separate and structured.
+          </span>
+        </p>
+      </section>
+
+      <section class="lesson-card">
+        <h2>See What I Learned</h2>
+        <h3>Changing text styles</h3>
+        <p>In class, Mr. Renna explained simple editing styles on a CSS page, for example changing text color or font as shown below:</p>
+        <p>My favorite animal is a <span class="highlight">lion</span>.</p>
+        <h3>Changing section backgrounds</h3>
+        <p>We also learned how to highlight and change the background color of certain sections of the website.</p>
+        <p><span class="lion-sentence">My favorite animal is a <span class="highlight">lion</span>.</span></p>
+      </section>
+
+      <h2>Learning How to Create and Customize a Box Model</h2>
+      <section class="box-model-section">
+        <h2>Creating a Box Model</h2>
+        <p>
+          In discussion, we learned that the box model describes how an element's content, padding, border,
+          and margin fit together. Padding is space inside the border, while margin is space outside it.
+          Adding all these together creates this look.
+        </p>
+      </section>
+
+      <section class="spaced-box">
+        <h2>Box Model 2</h2>
+        <p>We learned the importance of spacing and moving boxes separately to create a more organized look on the page.</p>
+      </section>
+
+      <p class="css-file-link-container">
+        Here is a link to the site stylesheet used for this homework:
+        <a class="css-file-link" href="../style.css">View the site stylesheet</a>
+      </p>
+
+      <footer class="homework-footer">
+        <p>Made by Aine</p>
+        <a href="projects.html">Back to my projects</a>
+      </footer>
+    </main>
+  </body>
+</html>
