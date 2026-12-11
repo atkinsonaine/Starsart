@@ -207,4 +207,73 @@
       favoriteAnimalInput.focus();
     });
   }
+
+  const contactForm = document.querySelector(".contact-page form");
+
+  if (contactForm) {
+    const fields = [
+      { input: contactForm.elements.namedItem("name"), error: document.getElementById("name-error") },
+      { input: contactForm.elements.namedItem("email"), error: document.getElementById("email-error") },
+      { input: contactForm.elements.namedItem("phone"), error: document.getElementById("phone-error") },
+      { input: contactForm.elements.namedItem("message"), error: document.getElementById("message-error") },
+    ].filter(
+      (field) =>
+        (field.input instanceof HTMLInputElement || field.input instanceof HTMLTextAreaElement) &&
+        field.error instanceof HTMLElement
+    );
+
+    const getFieldError = (input) => {
+      if (!input.value.trim() && input.required) {
+        return "Please fill out this field.";
+      }
+
+      if (input.type === "email" && input.validity.typeMismatch) {
+        return "Please enter a valid email address.";
+      }
+
+      if (input.type === "tel" && input.validity.patternMismatch) {
+        return "Enter a valid U.S. phone number.";
+      }
+
+      return "";
+    };
+
+    const updateFieldError = ({ input, error }) => {
+      const message = getFieldError(input);
+      input.setAttribute("aria-invalid", String(Boolean(message)));
+      error.textContent = message;
+      return message !== "";
+    };
+
+    fields.forEach((field) => {
+      const { input } = field;
+      input.addEventListener("input", () => {
+        if (input.type === "tel") {
+          const valueBeforeSanitizing = input.value;
+          const cursorBeforeSanitizing = input.selectionStart ?? valueBeforeSanitizing.length;
+          const safeValue = valueBeforeSanitizing.replace(/[^0-9()+-]/g, "");
+
+          if (safeValue !== valueBeforeSanitizing) {
+            const safeCursor = valueBeforeSanitizing
+              .slice(0, cursorBeforeSanitizing)
+              .replace(/[^0-9()+-]/g, "").length;
+            input.value = safeValue;
+            input.setSelectionRange(safeCursor, safeCursor);
+          }
+        }
+
+        updateFieldError(field);
+      });
+    });
+
+    contactForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const invalidFields = fields.filter(updateFieldError);
+
+      if (invalidFields.length > 0) {
+        invalidFields[0].input.focus();
+      }
+    });
+  }
 })();

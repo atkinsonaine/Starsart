@@ -1175,6 +1175,12 @@ body.contact-page form legend {
   font-weight: bold;
 }
 
+body.contact-page form .field-error {
+  color: #9b1c31;
+  font-size: 0.95rem;
+  font-weight: bold;
+}
+
 body.contact-page form input:not([type="radio"]),
 body.contact-page form textarea {
   box-sizing: border-box;
