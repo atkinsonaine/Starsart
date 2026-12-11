@@ -248,6 +248,12 @@
     fields.forEach((field) => {
       const { input } = field;
       input.addEventListener("input", () => {
+        if (input.type === "email") {
+          input.setAttribute("aria-invalid", "false");
+          field.error.textContent = "";
+          return;
+        }
+
         if (input.type === "tel") {
           const valueBeforeSanitizing = input.value;
           const cursorBeforeSanitizing = input.selectionStart ?? valueBeforeSanitizing.length;
@@ -260,12 +266,6 @@
             input.value = safeValue;
             input.setSelectionRange(safeCursor, safeCursor);
           }
-        }
-
-        if (input.type === "email") {
-          input.setAttribute("aria-invalid", "false");
-          field.error.textContent = "";
-          return;
         }
 
         updateFieldError(field);
