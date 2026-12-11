@@ -262,6 +262,12 @@
           }
         }
 
+        if (input.type === "email") {
+          input.setAttribute("aria-invalid", "false");
+          field.error.textContent = "";
+          return;
+        }
+
         updateFieldError(field);
       });
     });
