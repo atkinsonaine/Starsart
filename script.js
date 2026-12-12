@@ -209,8 +209,9 @@
   }
 
   const contactForm = document.querySelector(".contact-page form");
+  const contactStatus = document.getElementById("form-status");
 
-  if (contactForm) {
+  if (contactForm && contactStatus) {
     const fields = [
       { input: contactForm.elements.namedItem("name"), error: document.getElementById("name-error") },
       { input: contactForm.elements.namedItem("email"), error: document.getElementById("email-error") },
@@ -272,13 +273,46 @@
       });
     });
 
-    contactForm.addEventListener("submit", (event) => {
+    contactForm.addEventListener("submit", async (event) => {
       event.preventDefault();
+      contactStatus.textContent = "";
 
       const invalidFields = fields.filter(updateFieldError);
 
       if (invalidFields.length > 0) {
+        contactStatus.textContent = "Please correct the highlighted fields and try again.";
         invalidFields[0].input.focus();
+        return;
+      }
+
+      const sendButton = contactForm.querySelector('button[type="submit"]');
+      sendButton.disabled = true;
+      contactStatus.textContent = "Sending your message…";
+
+      try {
+        const response = await fetch(contactForm.action, {
+          method: "POST",
+          body: new FormData(contactForm),
+          headers: { Accept: "application/json" },
+        });
+
+        if (!response.ok) {
+          throw new Error(`Formspree submission failed with status ${response.status}.`);
+        }
+
+        contactForm.reset();
+        fields.forEach(({ input, error }) => {
+          input.setAttribute("aria-invalid", "false");
+          error.textContent = "";
+        });
+        contactStatus.textContent =
+          "Thank you! Your message was submitted successfully and will be sent to aineatkinsonphoto@gmail.com.";
+      } catch (error) {
+        console.error("Contact form submission failed.", error);
+        contactStatus.textContent =
+          "Sorry, your message could not be sent. Please check your connection and try again.";
+      } finally {
+        sendButton.disabled = false;
       }
     });
   }

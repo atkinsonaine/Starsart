@@ -46,7 +46,12 @@
         >Email me at aineatkinsonphoto@gmail.com or fill out the form below</a>
       
       </section>
-      <form aria-labelledby="contact-form-title" novalidate>
+      <form
+        aria-labelledby="contact-form-title"
+        action="https://formspree.io/f/xljnbrel"
+        method="POST"
+        novalidate
+      >
         <h2 id="contact-form-title" class="visually-hidden">Send a message</h2>
         <label for="name">Name</label>
         <input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-error" aria-invalid="false" required>
@@ -76,9 +81,10 @@
 
         <button type="submit">Send</button>
       </form>
+      <p id="form-status" role="status" aria-live="polite"></p>
 
 
     </main>
-    <script src="script.js?v=3" defer></script>
+    <script src="script.js?v=4" defer></script>
   </body>
 </html>
